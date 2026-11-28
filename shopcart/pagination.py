@@ -22,7 +22,7 @@ def paginate(items: Sequence[T], page: int, per_page: int = 20) -> list[T]:
     """
     if page < 1 or per_page < 1:
         raise ValueError("page and per_page must be at least 1")
-    start = page * per_page
+    start = (page - 1) * per_page
     return list(items[start : start + per_page])
 
 
