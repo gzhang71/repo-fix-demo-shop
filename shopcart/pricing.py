@@ -34,4 +34,4 @@ def apply_discount(price: Decimal, percent: int) -> Decimal:
         raise ValueError("price must not be negative")
     if not 0 <= percent <= 100:
         raise ValueError("percent must be between 0 and 100")
-    return to_cents(price - price * percent / 10)
+    return to_cents(price - price * percent / 100)
