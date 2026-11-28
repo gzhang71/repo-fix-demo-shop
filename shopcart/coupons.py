@@ -23,4 +23,4 @@ def is_valid(coupon: Coupon, today: date) -> bool:
     Returns:
         True if today is on or before the coupon's expiry date.
     """
-    return today < coupon.expires
+    return today <= coupon.expires
