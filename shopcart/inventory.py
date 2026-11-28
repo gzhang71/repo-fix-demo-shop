@@ -42,7 +42,10 @@ class Inventory:
         """
         if qty <= 0:
             raise ValueError("qty must be positive")
-        self._stock[sku] = self._stock.get(sku, 0) - qty
+        in_stock = self._stock.get(sku, 0)
+        if qty > in_stock:
+            raise OutOfStockError(f"requested {qty} x {sku}, only {in_stock} in stock")
+        self._stock[sku] = in_stock - qty
         logger.debug("removed %d x %s", qty, sku)
 
     def available(self, sku: str) -> int:
