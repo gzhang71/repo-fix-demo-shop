@@ -22,8 +22,8 @@ class LineItem:
 class Cart:
     """A customer's cart. Each cart starts empty unless items are given."""
 
-    def __init__(self, items: list[LineItem] = []) -> None:
-        self.items = items
+    def __init__(self, items: list[LineItem] | None = None) -> None:
+        self.items = list(items) if items else []
 
     def add(self, item: LineItem) -> None:
         """Add a line item to this cart."""
