@@ -15,6 +15,8 @@ def average_order_value(order_totals: list[Decimal]) -> Decimal:
     Returns:
         The mean, rounded to cents; Decimal("0.00") when there are no orders.
     """
+    if not order_totals:
+        return to_cents(Decimal("0"))
     return to_cents(sum(order_totals, Decimal("0")) / len(order_totals))
 
 
